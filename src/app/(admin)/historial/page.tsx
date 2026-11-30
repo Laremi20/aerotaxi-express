@@ -57,7 +57,7 @@ export default async function PaginaHistorial({ searchParams }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-7xl min-w-0 flex-1 flex-col gap-4 p-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Historial</h1>
+        <h1 className="text-2xl font-bold text-marca-700">Historial</h1>
         <p className="text-sm text-slate-600">Viajes de tu flota por fecha de inicio de la franja (hora de Santiago).</p>
       </div>
 

@@ -70,7 +70,7 @@ export default function Historial({ desde, hasta, viajes, totales, truncado }: P
 
       {viajes.length === 0 ? (
         // CU10 3a
-        <p className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-700">No hay viajes en este rango.</p>
+        <p className="rounded-2xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm">No hay viajes en este rango.</p>
       ) : (
         <>
           <TotalesHistorial totales={totales} />

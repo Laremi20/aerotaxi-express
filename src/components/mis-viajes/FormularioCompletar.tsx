@@ -7,7 +7,7 @@ import { IconoAlerta } from "@/components/iconos";
 import { formatearKm } from "@/lib/cotizador/formato";
 import { validarKmReales } from "@/lib/mis-viajes/km";
 import { completarViaje } from "@/lib/viaje/acciones-conductor";
-import { claseBotonGrande } from "./tipos";
+import { botonGrande } from "@/components/ui/estilos";
 
 const MENSAJE_SIN_CONEXION = "No fue posible completar el viaje; revisa tu conexión.";
 
@@ -86,7 +86,7 @@ export default function FormularioCompletar({ viajeId, distanciaKm, onCompletado
         disabled={completando}
         aria-invalid={error !== null}
         aria-describedby={`${idCampo}-ayuda${error ? ` ${idCampo}-error` : ""}`}
-        className="min-h-12 rounded-xl border-2 border-slate-600 bg-white px-3 text-xl text-slate-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        className="min-h-12 rounded-xl border-2 border-slate-600 bg-white px-3 text-xl text-slate-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marca-700"
       />
       <p id={`${idCampo}-ayuda`} className="text-sm text-slate-700">
         {distanciaKm ? `Cotizado: ${formatearKm(distanciaKm)}. ` : ""}Usa coma para los decimales (por ejemplo, 18,5).
@@ -110,7 +110,7 @@ export default function FormularioCompletar({ viajeId, distanciaKm, onCompletado
             type="button"
             onClick={() => enviar(true)}
             disabled={completando}
-            className={`${claseBotonGrande} bg-green-800 text-white hover:bg-green-900 disabled:bg-slate-500`}
+            className={botonGrande.destacado}
           >
             {completando ? "Completando…" : `Sí, confirmar ${km.trim()} km`}
           </button>
@@ -118,7 +118,7 @@ export default function FormularioCompletar({ viajeId, distanciaKm, onCompletado
             type="button"
             onClick={corregir}
             disabled={completando}
-            className={`${claseBotonGrande} border-2 border-slate-700 bg-white text-slate-900 hover:bg-slate-100`}
+            className={botonGrande.secundario}
           >
             Corregir
           </button>
@@ -127,7 +127,7 @@ export default function FormularioCompletar({ viajeId, distanciaKm, onCompletado
         <button
           type="submit"
           disabled={completando}
-          className={`${claseBotonGrande} bg-green-800 text-white hover:bg-green-900 disabled:bg-slate-500`}
+          className={botonGrande.destacado}
         >
           {completando ? "Completando…" : "Completar viaje"}
         </button>

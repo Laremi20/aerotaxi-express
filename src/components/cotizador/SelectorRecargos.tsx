@@ -20,7 +20,7 @@ interface Props {
 export default function SelectorRecargos({ montos, seleccion, deshabilitado, onAlternar }: Props) {
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-sm font-semibold text-slate-700">Recargos</legend>
+      <legend className="mb-1 text-sm font-semibold text-slate-800">Recargos</legend>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {RECARGOS.map((recargo) => {
           const { etiqueta, Icono } = PRESENTACION[recargo];
@@ -32,15 +32,15 @@ export default function SelectorRecargos({ montos, seleccion, deshabilitado, onA
               aria-pressed={activo}
               disabled={deshabilitado}
               onClick={() => onAlternar(recargo)}
-              className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 disabled:opacity-60 ${
+              className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-600 disabled:opacity-60 ${
                 activo
-                  ? "border-blue-700 bg-blue-700 text-white"
-                  : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+                  ? "border-marca-700 bg-marca-700 text-white"
+                  : "border-slate-300 bg-white text-slate-800 hover:border-marca-300 hover:bg-marca-50"
               }`}
             >
               <Icono className="size-5 shrink-0" />
               <span className="flex-1">{etiqueta}</span>
-              <span className={activo ? "text-blue-100" : "text-slate-600"}>+{formatearPesos(montos[recargo])}</span>
+              <span className={activo ? "text-marca-100" : "text-slate-600"}>+{formatearPesos(montos[recargo])}</span>
             </button>
           );
         })}

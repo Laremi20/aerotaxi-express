@@ -82,7 +82,7 @@ export default function MisViajes({ driverId, hoy, proximos, completados, ahora:
 
       <div aria-live="polite">
         {nuevosVisibles.length > 0 && (
-          <div className="flex items-start justify-between gap-3 rounded-xl border border-blue-800 bg-blue-50 p-3 text-base font-semibold text-blue-950">
+          <div className="flex items-start justify-between gap-3 rounded-xl border border-marca-800 bg-marca-50 p-3 text-base font-semibold text-marca-950">
             <p>
               {nuevosVisibles.length === 1
                 ? "Tienes un viaje nuevo."
@@ -91,7 +91,7 @@ export default function MisViajes({ driverId, hoy, proximos, completados, ahora:
             <button
               type="button"
               onClick={() => setNuevos([])}
-              className="min-h-11 shrink-0 rounded-xl border border-blue-800 bg-white px-3 text-sm font-bold text-blue-900 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="min-h-11 shrink-0 rounded-xl border border-marca-800 bg-white px-3 text-sm font-bold text-marca-900 hover:bg-marca-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-600"
             >
               Entendido
             </button>
@@ -118,7 +118,7 @@ export default function MisViajes({ driverId, hoy, proximos, completados, ahora:
           (grupo) =>
             (grupo.viajes.length > 0 || grupo.vacio) && (
               <section key={grupo.id} aria-labelledby={`grupo-${grupo.id}`} className="flex flex-col gap-3">
-                <h2 id={`grupo-${grupo.id}`} className="text-lg font-bold text-slate-900">
+                <h2 id={`grupo-${grupo.id}`} className="text-lg font-bold text-marca-900">
                   {grupo.titulo} <span className="font-semibold text-slate-700">({grupo.viajes.length})</span>
                 </h2>
                 {grupo.viajes.length === 0 ? (

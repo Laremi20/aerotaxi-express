@@ -3,8 +3,8 @@
 // Un conductor de la flota con sus datos, su estado y las acciones de edición y baja lógica (HU04; CU06 6a, 6b)
 import { useState, useTransition } from "react";
 import InsigniaDisponibilidad from "@/components/calendario/InsigniaDisponibilidad";
-import { claseBoton } from "@/components/calendario/tipos";
 import { IconoAlerta } from "@/components/iconos";
+import { boton, enlace } from "@/components/ui/estilos";
 import { cambiarActivoConductor } from "@/lib/conductores/acciones";
 import FormularioConductor from "./FormularioConductor";
 import type { ConductorGestor } from "./tipos";
@@ -16,7 +16,7 @@ interface Props {
   onAviso: (mensaje: string) => void;
 }
 
-const claseSecundario = `${claseBoton} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`;
+const claseSecundario = boton.secundario;
 
 export default function TarjetaConductor({ conductor, onAviso }: Props) {
   const [editando, setEditando] = useState(false);
@@ -41,13 +41,13 @@ export default function TarjetaConductor({ conductor, onAviso }: Props) {
   return (
     <li
       aria-labelledby={idTitulo}
-      className={`flex flex-col gap-3 rounded-2xl border p-4 ${
+      className={`flex flex-col gap-3 rounded-2xl border p-4 shadow-sm ${
         conductor.is_active ? "border-slate-200 bg-white" : "border-slate-300 bg-slate-50"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 id={idTitulo} className="font-bold break-words text-slate-900">
+          <h3 id={idTitulo} className="text-lg font-bold break-words text-marca-900">
             {conductor.nombre}
           </h3>
           <p className="font-mono text-sm font-semibold tracking-wider text-slate-800">{conductor.patente}</p>
@@ -75,7 +75,7 @@ export default function TarjetaConductor({ conductor, onAviso }: Props) {
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
             <dt className="text-slate-600">Teléfono</dt>
             <dd className="text-slate-900">
-              <a href={`tel:${conductor.contacto.replace(/[^\d+]/g, "")}`} className="underline underline-offset-2">
+              <a href={`tel:${conductor.contacto.replace(/[^\d+]/g, "")}`} className={enlace}>
                 {conductor.contacto}
               </a>
             </dd>
@@ -101,7 +101,7 @@ export default function TarjetaConductor({ conductor, onAviso }: Props) {
                   type="button"
                   onClick={() => cambiarActivo(false)}
                   disabled={enviando}
-                  className={`${claseBoton} bg-red-700 text-white hover:bg-red-600`}
+                  className={boton.peligro}
                 >
                   {enviando ? "Dando de baja…" : "Sí, dar de baja"}
                 </button>
@@ -129,7 +129,7 @@ export default function TarjetaConductor({ conductor, onAviso }: Props) {
                     setError(null);
                     setConfirmandoBaja(true);
                   }}
-                  className={`${claseBoton} border border-red-700 bg-white text-red-800 hover:bg-red-50`}
+                  className={boton.peligroBorde}
                 >
                   Dar de baja
                 </button>
@@ -138,7 +138,7 @@ export default function TarjetaConductor({ conductor, onAviso }: Props) {
                   type="button"
                   onClick={() => cambiarActivo(true)}
                   disabled={enviando}
-                  className={`${claseBoton} bg-blue-700 text-white hover:bg-blue-600`}
+                  className={boton.primario}
                 >
                   {enviando ? "Reactivando…" : "Reactivar"}
                 </button>

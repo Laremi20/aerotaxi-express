@@ -2,7 +2,7 @@
 import Form from "next/form";
 import Link from "next/link";
 import { fechaLarga, sumarDias } from "@/lib/calendario/zona";
-import { claseBoton } from "./tipos";
+import { boton, campo } from "@/components/ui/estilos";
 
 interface Props {
   fecha: string;
@@ -16,12 +16,12 @@ export function hrefDia(fecha: string, cotizacionId: number | null): string {
   return `/calendario?${parametros}`;
 }
 
-const claseEnlace = `${claseBoton} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`;
+const claseEnlace = boton.secundario;
 
 export default function SelectorDia({ fecha, hoy, cotizacionId }: Props) {
   return (
     <nav aria-label="Día de la agenda" className="flex flex-col gap-2">
-      <p className="font-semibold text-slate-900 first-letter:uppercase">
+      <p className="text-lg font-semibold text-marca-900 first-letter:uppercase">
         {fechaLarga(fecha)}
         {fecha === hoy && <span className="ml-2 text-sm font-normal text-slate-600">(hoy)</span>}
       </p>
@@ -47,10 +47,10 @@ export default function SelectorDia({ fecha, hoy, cotizacionId }: Props) {
             name="fecha"
             defaultValue={fecha}
             required
-            className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+            className={`${campo} w-auto`}
           />
           {cotizacionId !== null && <input type="hidden" name="cotizacion" value={cotizacionId} />}
-          <button type="submit" className={`${claseBoton} bg-slate-800 text-white hover:bg-slate-700`}>
+          <button type="submit" className={boton.primario}>
             Ir
           </button>
         </Form>

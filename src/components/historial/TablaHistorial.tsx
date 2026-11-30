@@ -3,6 +3,7 @@
 import { describirFranja } from "@/lib/calendario/franja";
 import { fechaLocal } from "@/lib/calendario/zona";
 import { formatearPesos } from "@/lib/cotizador/formato";
+import { boton } from "@/components/ui/estilos";
 import { ETIQUETA_ESTADO, type ViajeHistorial } from "@/lib/historial/tipos";
 import { CLASE_ESTADO, fechaVisible } from "./estilos";
 
@@ -21,18 +22,18 @@ export const franjaVisible = (viaje: ViajeHistorial) => {
 export default function TablaHistorial({ viajes, onVerDetalle }: Props) {
   return (
     <section aria-labelledby="titulo-viajes" className="flex min-w-0 flex-col gap-2">
-      <h2 id="titulo-viajes" className="text-base font-bold text-slate-900">
+      <h2 id="titulo-viajes" className="text-lg font-bold text-marca-900">
         Viajes
       </h2>
       <div
         role="region"
         aria-labelledby="titulo-viajes"
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-blue-600"
+        className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-marca-600"
       >
         <table className="w-full min-w-[56rem] text-sm">
           <caption className="sr-only">Viajes de la flota en el rango elegido, por fecha de inicio</caption>
-          <thead className="bg-slate-50 text-slate-700">
+          <thead className="bg-marca-50 text-marca-900">
             <tr>
               <th scope="col" className={encabezado}>
                 Fecha y franja
@@ -87,7 +88,7 @@ export default function TablaHistorial({ viajes, onVerDetalle }: Props) {
                     type="button"
                     onClick={() => onVerDetalle(viaje)}
                     aria-label={`Ver detalle y bitácora del viaje #${viaje.viaje_id}`}
-                    className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 font-semibold whitespace-nowrap text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    className={`${boton.secundario} px-3 whitespace-nowrap`}
                   >
                     Ver detalle
                   </button>

@@ -197,7 +197,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
           <>
             <p className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">
               <IconoAlerta className="mt-0.5 size-5 shrink-0" />
-              El mapa de Google no está disponible en este ambiente. Ingresa las coordenadas del destino; la
+              El mapa no está disponible en este momento. Ingresa las coordenadas del destino; la
               cotización se calcula igual.
             </p>
             <IngresoCoordenadas deshabilitado={guardando} onInteraccion={registrarInteraccion} onFijar={fijarCoordenadas} />
@@ -210,7 +210,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
       <div
         role="region"
         aria-label="Mapa: toca para fijar el destino o arrastra el pin para ajustarlo"
-        className="relative z-0 overflow-hidden rounded-2xl border border-slate-200 lg:col-start-1 lg:row-span-2 lg:row-start-1"
+        className="relative z-0 overflow-hidden rounded-2xl border border-slate-200 shadow-sm lg:col-start-1 lg:row-span-2 lg:row-start-1"
       >
         {estadoGoogle === "disponible" ? (
           <MapaCotizador
@@ -229,7 +229,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
               sinGoogle ? "min-h-32" : "h-[50vh] min-h-72"
             }`}
           >
-            {sinGoogle ? "Mapa no disponible en este ambiente." : "Cargando mapa…"}
+            {sinGoogle ? "Mapa no disponible en este momento." : "Cargando mapa…"}
           </div>
         )}
       </div>

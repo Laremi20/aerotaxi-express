@@ -3,8 +3,8 @@
 // Gestor de Conductores (HU04; CU06): lista de la flota (activos e inactivos) y alta de conductores.
 // Las Server Actions revalidan la página, así que la lista se actualiza sola después de cada cambio.
 import { useState } from "react";
-import { claseBoton } from "@/components/calendario/tipos";
 import { IconoCheck } from "@/components/iconos";
+import { boton } from "@/components/ui/estilos";
 import FormularioConductor from "./FormularioConductor";
 import TarjetaConductor from "./TarjetaConductor";
 import type { ConductorGestor } from "./tipos";
@@ -26,8 +26,8 @@ export default function GestorConductores({ conductores }: { conductores: Conduc
         )}
       </p>
 
-      <section aria-labelledby="titulo-nuevo" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-        <h2 id="titulo-nuevo" className="text-base font-bold text-slate-900">
+      <section aria-labelledby="titulo-nuevo" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h2 id="titulo-nuevo" className="text-lg font-bold text-marca-900">
           Nuevo conductor
         </h2>
         {creando ? (
@@ -45,7 +45,7 @@ export default function GestorConductores({ conductores }: { conductores: Conduc
               setAviso(null);
               setCreando(true);
             }}
-            className={`${claseBoton} self-start bg-blue-700 text-white hover:bg-blue-600`}
+            className={`${boton.primario} self-start`}
           >
             Registrar un conductor
           </button>
@@ -53,7 +53,7 @@ export default function GestorConductores({ conductores }: { conductores: Conduc
       </section>
 
       <section aria-labelledby="titulo-activos" className="flex flex-col gap-2">
-        <h2 id="titulo-activos" className="text-base font-bold text-slate-900">
+        <h2 id="titulo-activos" className="text-lg font-bold text-marca-900">
           Activos ({activos.length})
         </h2>
         {activos.length === 0 ? (
@@ -69,7 +69,7 @@ export default function GestorConductores({ conductores }: { conductores: Conduc
 
       {inactivos.length > 0 && (
         <section aria-labelledby="titulo-inactivos" className="flex flex-col gap-2">
-          <h2 id="titulo-inactivos" className="text-base font-bold text-slate-900">
+          <h2 id="titulo-inactivos" className="text-lg font-bold text-marca-900">
             Dados de baja ({inactivos.length})
           </h2>
           <ul className="flex flex-col gap-3">

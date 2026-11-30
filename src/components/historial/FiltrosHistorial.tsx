@@ -2,6 +2,7 @@
 // se pueden compartir o volver atrás, y funciona sin JavaScript.
 import Form from "next/form";
 import { IconoLupa } from "@/components/iconos";
+import { boton, campo } from "@/components/ui/estilos";
 import { MAX_DIAS_RANGO } from "@/lib/historial/rango";
 import { ESTADOS_VIAJE, ETIQUETA_ESTADO, type EstadoViaje } from "@/lib/historial/tipos";
 
@@ -17,10 +18,7 @@ interface Props {
   conductor: string | null;
   conductores: OpcionConductor[];
 }
-
-const claseCampo =
-  "min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600";
-const claseEtiqueta = "flex min-w-0 flex-col gap-1 text-sm font-semibold text-slate-700";
+const claseEtiqueta = "flex min-w-0 flex-col gap-1 text-sm font-semibold text-slate-800";
 
 export default function FiltrosHistorial({ desde, hasta, estado, conductor, conductores }: Props) {
   return (
@@ -33,15 +31,15 @@ export default function FiltrosHistorial({ desde, hasta, estado, conductor, cond
     >
       <label className={claseEtiqueta}>
         Desde
-        <input type="date" name="desde" defaultValue={desde} required className={claseCampo} />
+        <input type="date" name="desde" defaultValue={desde} required className={campo} />
       </label>
       <label className={claseEtiqueta}>
         Hasta
-        <input type="date" name="hasta" defaultValue={hasta} required className={claseCampo} />
+        <input type="date" name="hasta" defaultValue={hasta} required className={campo} />
       </label>
       <label className={claseEtiqueta}>
         Estado
-        <select name="estado" defaultValue={estado ?? ""} className={claseCampo}>
+        <select name="estado" defaultValue={estado ?? ""} className={campo}>
           <option value="">Todos</option>
           {ESTADOS_VIAJE.map((e) => (
             <option key={e} value={e}>
@@ -52,7 +50,7 @@ export default function FiltrosHistorial({ desde, hasta, estado, conductor, cond
       </label>
       <label className={claseEtiqueta}>
         Conductor
-        <select name="conductor" defaultValue={conductor ?? ""} className={claseCampo}>
+        <select name="conductor" defaultValue={conductor ?? ""} className={campo}>
           <option value="">Todos</option>
           {conductores.map((c) => (
             <option key={c.driver_id} value={c.driver_id}>
@@ -63,12 +61,12 @@ export default function FiltrosHistorial({ desde, hasta, estado, conductor, cond
       </label>
       <button
         type="submit"
-        className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 font-bold text-white hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className={boton.primario}
       >
         <IconoLupa />
         Filtrar
       </button>
-      <p className="text-xs text-slate-600 sm:col-span-2 lg:col-span-5">
+      <p className="text-sm text-slate-600 sm:col-span-2 lg:col-span-5">
         Rango máximo: {MAX_DIAS_RANGO} días. Sin fechas se muestra el día de hoy.
       </p>
     </Form>

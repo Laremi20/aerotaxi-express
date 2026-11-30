@@ -5,6 +5,7 @@
 // alrededor de SCL. Combobox accesible (patrón ARIA 1.2). Debe ir dentro de <APIProvider>.
 import { useMapsLibrary } from "@vis.gl/react-google-maps";
 import { useEffect, useId, useRef, useState } from "react";
+import { campo, etiqueta } from "@/components/ui/estilos";
 import type { ResultadoBusqueda } from "@/lib/cotizador/destino";
 import {
   construirSolicitudSugerencias,
@@ -134,7 +135,7 @@ export default function BuscadorDestino({ deshabilitado, onInteraccion, onElegir
   return (
     <div className="flex flex-col gap-2">
       <div role="search" className="flex flex-col gap-1">
-        <label htmlFor={idCampo} className="text-sm font-semibold text-slate-700">
+        <label htmlFor={idCampo} className={etiqueta}>
           Destino del pasajero
         </label>
         <div className="relative">
@@ -162,7 +163,7 @@ export default function BuscadorDestino({ deshabilitado, onInteraccion, onElegir
             enterKeyHint="search"
             disabled={deshabilitado || cargando || ubicando}
             placeholder={cargando ? "Cargando búsqueda…" : "Ej.: Costanera Center, Providencia"}
-            className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 disabled:bg-slate-100"
+            className={campo}
           />
 
           {listaVisible && (
@@ -179,7 +180,7 @@ export default function BuscadorDestino({ deshabilitado, onInteraccion, onElegir
                     onClick={() => void elegir(sugerencia)}
                     onMouseEnter={() => setActiva(indice)}
                     className={`flex min-h-11 cursor-pointer flex-col justify-center px-3 py-2 text-sm ${
-                      indice === activa ? "bg-blue-50" : "bg-white"
+                      indice === activa ? "bg-marca-50" : "bg-white"
                     }`}
                   >
                     <span className="font-semibold text-slate-900">{sugerencia.principal}</span>
@@ -188,13 +189,13 @@ export default function BuscadorDestino({ deshabilitado, onInteraccion, onElegir
                 ))}
               </ul>
               {/* Atribución de los datos de Places mostrados fuera del mapa */}
-              <p className="border-t border-slate-100 px-3 py-1 text-right text-xs text-slate-500">
+              <p className="border-t border-slate-100 px-3 py-1 text-right text-xs text-slate-600">
                 Sugerencias de Google Maps
               </p>
             </div>
           )}
         </div>
-        <p id={idAyuda} className="text-xs text-slate-600">
+        <p id={idAyuda} className="text-sm text-slate-600">
           Escribe al menos {LARGO_MINIMO_BUSQUEDA} caracteres para ver sugerencias, o toca el mapa para marcar el
           destino.
         </p>

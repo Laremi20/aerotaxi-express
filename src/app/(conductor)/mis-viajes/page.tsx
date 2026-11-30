@@ -84,10 +84,10 @@ export default async function PaginaMisViajes() {
 // Una sola columna angosta: se usa con una mano en el teléfono
 function Contenedor({ nombre, children }: { nombre: string | null; children: React.ReactNode }) {
   return (
-    <main className="flex-1 bg-slate-100 px-4 py-5">
+    <main className="flex-1 px-4 py-5">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Mis viajes</h1>
+          <h1 className="text-2xl font-bold text-marca-700">Mis viajes</h1>
           {nombre && <p className="text-base text-slate-700">Hola, {nombre}</p>}
         </div>
         {children}
