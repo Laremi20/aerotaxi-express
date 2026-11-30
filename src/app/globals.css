@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
-/* Solo tema claro: las pantallas usan colores fijos (slate-900 sobre blanco) pensados para alto
-   contraste (WCAG 2.2 AA). Con el modo oscuro del sistema, el fondo negro de la plantilla de Next.js
-   dejaba títulos y fechas casi invisibles. color-scheme también deja claros los controles nativos
+/* Solo tema claro: las pantallas usan colores fijos pensados para alto contraste (WCAG 2.2 AA).
+   Con el modo oscuro del sistema, el fondo negro de la plantilla de Next.js dejaba títulos y fechas
+   casi invisibles. color-scheme también deja claros los controles nativos
    (fecha, hora, <dialog>, barras de desplazamiento). */
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -15,10 +15,42 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-titulo: var(--font-montserrat);
+}
+
+/* Paleta de la marca AeroTaxi Express.
+   marca-700 = azul #02407A (10,4:1 sobre blanco: sirve para texto).
+   acento-500 = naranja #FA8A18 (2,4:1 sobre blanco: NO sirve para texto normal sobre blanco; se usa en
+   fondos, bordes y botones con texto marca-950 #011B33, que da 7,3:1). */
+@theme {
+  --color-marca-50: #eef4fa;
+  --color-marca-100: #d7e5f3;
+  --color-marca-200: #b0cbe6;
+  --color-marca-300: #7ea9d3;
+  --color-marca-400: #4a82ba;
+  --color-marca-500: #1f62a0;
+  --color-marca-600: #0b528f;
+  --color-marca-700: #02407a;
+  --color-marca-800: #023666;
+  --color-marca-900: #012b52;
+  --color-marca-950: #011b33;
+
+  --color-acento-50: #fff4e8;
+  --color-acento-100: #ffe4c7;
+  --color-acento-500: #fa8a18;
+  --color-acento-600: #e57a0a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Montserrat solo en los títulos de página y de sección, como el logotipo; Geist en el resto */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-titulo), var(--font-sans), system-ui, sans-serif;
+  }
 }
