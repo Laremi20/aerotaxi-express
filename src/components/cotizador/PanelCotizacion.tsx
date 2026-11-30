@@ -1,6 +1,7 @@
 // Resultado de la cotización y su cierre (HU03; CU05). Solo muestra lo que devolvió /api/rutas.
 import Link from "next/link";
 import { IconoAlerta, IconoCheck, IconoX } from "@/components/iconos";
+import { boton } from "@/components/ui/estilos";
 import { puedeConfirmar, type EstadoCotizador } from "@/lib/cotizador/estado";
 import { formatearKm, formatearPesos } from "@/lib/cotizador/formato";
 
@@ -11,15 +12,12 @@ interface Props {
   onReintentar: () => void;
 }
 
-const claseBoton =
-  "flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
-
 export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onReintentar }: Props) {
   const { fase, destino, cotizacion, error, fueraDeCobertura, confirmadaId } = estado;
 
   return (
-    <section aria-labelledby="titulo-cotizacion" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 id="titulo-cotizacion" className="text-base font-bold text-slate-900">
+    <section aria-labelledby="titulo-cotizacion" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h2 id="titulo-cotizacion" className="text-lg font-bold text-marca-900">
         Cotización
       </h2>
 
@@ -34,7 +32,7 @@ export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onRe
             {/* CU05 paso 4: abre el Calendario Maestro con la cotización preseleccionada (CU08) */}
             <Link
               href={`/calendario?cotizacion=${confirmadaId}`}
-              className={`${claseBoton} bg-blue-700 text-white hover:bg-blue-600`}
+              className={boton.primario}
             >
               Asignar ahora
             </Link>
@@ -66,7 +64,7 @@ export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onRe
               <button
                 type="button"
                 onClick={onReintentar}
-                className={`${claseBoton} border border-red-300 bg-white text-red-800 hover:bg-red-100`}
+                className={boton.peligroBorde}
               >
                 Reintentar
               </button>
@@ -86,7 +84,7 @@ export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onRe
                   : `${cotizacion.duracion_min} min`}
               </dd>
               <dt className="self-end text-slate-600">Monto</dt>
-              <dd className="text-right text-3xl font-bold text-slate-900">{formatearPesos(cotizacion.monto)}</dd>
+              <dd className="text-right text-3xl font-bold text-marca-900 tabular-nums">{formatearPesos(cotizacion.monto)}</dd>
             </dl>
             {cotizacion.estimada && (
               <p className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">
@@ -104,7 +102,7 @@ export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onRe
             type="button"
             onClick={onConfirmar}
             disabled={!puedeConfirmar(estado)}
-            className={`${claseBoton} bg-green-700 text-white hover:bg-green-600`}
+            className={`${boton.destacado} flex-1`}
           >
             <IconoCheck />
             {fase === "guardando" ? "Guardando…" : "Confirmar"}
@@ -113,7 +111,7 @@ export default function PanelCotizacion({ estado, onConfirmar, onDescartar, onRe
             type="button"
             onClick={onDescartar}
             disabled={fase === "guardando"}
-            className={`${claseBoton} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}
+            className={`${boton.secundario} flex-1`}
           >
             <IconoX />
             Descartar

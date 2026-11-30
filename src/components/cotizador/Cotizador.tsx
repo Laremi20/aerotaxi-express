@@ -210,7 +210,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
       <div
         role="region"
         aria-label="Mapa: toca para fijar el destino o arrastra el pin para ajustarlo"
-        className="relative z-0 overflow-hidden rounded-2xl border border-slate-200 lg:col-start-1 lg:row-span-2 lg:row-start-1"
+        className="relative z-0 overflow-hidden rounded-2xl border border-slate-200 shadow-sm lg:col-start-1 lg:row-span-2 lg:row-start-1"
       >
         {estadoGoogle === "disponible" ? (
           <MapaCotizador

@@ -29,7 +29,7 @@ export default async function PaginaCotizar() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-900">Cotizar viaje</h1>
+        <h1 className="text-2xl font-bold text-marca-700">Cotizar viaje</h1>
         <p className="text-sm text-slate-600">Origen fijo: Aeropuerto SCL.</p>
       </div>
 

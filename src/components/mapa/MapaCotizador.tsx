@@ -13,8 +13,8 @@ const ZOOM_DESTINO = 14;
 // Margen en píxeles al encuadrar la ruta
 const MARGEN_RUTA = 48;
 
-const AZUL = "#1d4ed8";
-const AZUL_OSCURO = "#1e3a8a";
+const AZUL = "#02407A";
+const AZUL_OSCURO = "#011B33";
 const ROJO = "#b91c1c";
 const ROJO_OSCURO = "#7f1d1d";
 
@@ -91,7 +91,7 @@ export default function MapaCotizador({
 
       {/* RN-01: origen fijo */}
       <AdvancedMarker position={ORIGEN_SCL} title="Aeropuerto SCL (origen)" zIndex={1}>
-        <span className="rounded-full border-2 border-white bg-slate-900 px-2 py-1 text-xs font-bold text-white shadow">
+        <span className="rounded-full border-2 border-acento-500 bg-marca-700 px-2 py-1 text-xs font-bold text-white shadow">
           Aeropuerto SCL
         </span>
       </AdvancedMarker>
