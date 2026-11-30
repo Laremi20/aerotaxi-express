@@ -14,7 +14,3 @@ export interface ViajeConductor {
   destino_texto: string | null;
   distancia_km: number | null;
 }
-
-// Botones para usar con una mano: al menos 48 px de alto, texto grande y foco visible
-export const claseBotonGrande =
-  "flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-lg font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed";

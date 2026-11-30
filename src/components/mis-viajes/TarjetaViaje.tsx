@@ -11,13 +11,14 @@ import { formatearPesos } from "@/lib/cotizador/formato";
 import { habilitacionInicio, textoDisponibleDesde } from "@/lib/mis-viajes/habilitacion";
 import { iniciarViaje } from "@/lib/viaje/acciones-conductor";
 import FormularioCompletar from "./FormularioCompletar";
-import { claseBotonGrande, type ViajeConductor } from "./tipos";
+import { botonGrande } from "@/components/ui/estilos";
+import type { ViajeConductor } from "./tipos";
 
 const MENSAJE_SIN_CONEXION = "No fue posible iniciar el viaje; revisa tu conexión.";
 
 // El estado siempre va con texto; el color solo lo refuerza (WCAG 1.4.1). Contraste ≥ 4,5:1.
 const CLASE_ESTADO: Record<EstadoViaje, string> = {
-  ASIGNADO: "bg-blue-100 text-blue-900 border-blue-800",
+  ASIGNADO: "bg-marca-100 text-marca-900 border-marca-800",
   ACTIVO: "bg-amber-100 text-amber-950 border-amber-800",
   COMPLETADO: "bg-green-100 text-green-900 border-green-800",
   CANCELADO: "bg-slate-100 text-slate-800 border-slate-600",
@@ -54,11 +55,11 @@ export default function TarjetaViaje({ viaje, ahora, nuevo = false, onMensaje }:
     <article
       aria-labelledby={`titulo-viaje-${viaje.viaje_id}`}
       className={`flex flex-col gap-3 rounded-2xl border bg-white p-4 shadow-sm ${
-        nuevo ? "border-blue-800 ring-2 ring-blue-700" : "border-slate-300"
+        nuevo ? "border-marca-800 ring-2 ring-marca-700" : "border-slate-300"
       }`}
     >
       {nuevo && (
-        <p className="w-fit rounded-full bg-blue-700 px-3 py-1 text-sm font-bold text-white">Nuevo</p>
+        <p className="w-fit rounded-full bg-marca-700 px-3 py-1 text-sm font-bold text-white">Nuevo</p>
       )}
       <div className="flex items-start justify-between gap-3">
         <h3 id={`titulo-viaje-${viaje.viaje_id}`} className="min-w-0 text-lg leading-snug font-bold break-words text-slate-900">
@@ -78,8 +79,8 @@ export default function TarjetaViaje({ viaje, ahora, nuevo = false, onMensaje }:
             <dd className="font-semibold text-slate-900 first-letter:uppercase">{fechaLarga(fechaViaje)}</dd>
           </>
         )}
-        <dt className="text-slate-700">Horario</dt>
-        <dd className="text-xl font-bold text-slate-900">{describirFranja(franja, fechaViaje)}</dd>
+        <dt className="self-center text-slate-700">Horario</dt>
+        <dd className="text-2xl leading-tight font-bold text-marca-900 tabular-nums">{describirFranja(franja, fechaViaje)}</dd>
         <dt className="text-slate-700">Monto</dt>
         <dd className="font-semibold text-slate-900">{formatearPesos(viaje.tarifa)}</dd>
         {viaje.km_reales !== null && (
@@ -106,7 +107,7 @@ export default function TarjetaViaje({ viaje, ahora, nuevo = false, onMensaje }:
             onClick={iniciar}
             disabled={!habilitacion.habilitado || iniciando}
             aria-describedby={habilitacion.habilitado ? undefined : idAviso}
-            className={`${claseBotonGrande} bg-blue-800 text-white hover:bg-blue-900 disabled:bg-slate-300 disabled:text-slate-800`}
+            className={botonGrande.destacado}
           >
             {iniciando ? "Iniciando…" : "Iniciar viaje"}
           </button>
