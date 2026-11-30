@@ -3,8 +3,8 @@
 // Alta (CU06 pasos 2–4) o edición (CU06 6a) de un conductor. La validación final es del servidor y de la
 // base (CHECK, UNIQUE, RLS); los errores llegan por campo (CU06 4a: se marca el campo en conflicto).
 import { useState, useTransition } from "react";
-import { claseBoton } from "@/components/calendario/tipos";
 import { IconoAlerta, IconoCheck } from "@/components/iconos";
+import { boton } from "@/components/ui/estilos";
 import { crearConductor, editarConductor } from "@/lib/conductores/acciones";
 import type { CampoConductor, ErroresConductor } from "@/lib/conductores/validacion";
 import { claseCampo, type ConductorGestor } from "./tipos";
@@ -123,7 +123,7 @@ export default function FormularioConductor({ conductor, onListo, onCancelar }: 
       )}
 
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={enviando} className={`${claseBoton} bg-green-700 text-white hover:bg-green-600`}>
+        <button type="submit" disabled={enviando} className={boton.destacado}>
           <IconoCheck />
           {enviando ? "Guardando…" : esAlta ? "Registrar conductor" : "Guardar cambios"}
         </button>
@@ -131,7 +131,7 @@ export default function FormularioConductor({ conductor, onListo, onCancelar }: 
           type="button"
           onClick={onCancelar}
           disabled={enviando}
-          className={`${claseBoton} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}
+          className={boton.secundario}
         >
           Cancelar
         </button>

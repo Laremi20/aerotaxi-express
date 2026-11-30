@@ -50,6 +50,3 @@ export const ETIQUETA_VIAJE: Record<EstadoViaje, string> = {
   COMPLETADO: "Completado",
   CANCELADO: "Cancelado",
 };
-
-export const claseBoton =
-  "flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
