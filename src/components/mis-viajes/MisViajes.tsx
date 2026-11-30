@@ -119,7 +119,7 @@ export default function MisViajes({ driverId, hoy, proximos, completados, ahora:
             (grupo.viajes.length > 0 || grupo.vacio) && (
               <section key={grupo.id} aria-labelledby={`grupo-${grupo.id}`} className="flex flex-col gap-3">
                 <h2 id={`grupo-${grupo.id}`} className="text-lg font-bold text-marca-900">
- <span className="font-semibold text-slate-700">({grupo.viajes.length})</span>
+                  {grupo.titulo} <span className="font-semibold text-slate-700">({grupo.viajes.length})</span>
                 </h2>
                 {grupo.viajes.length === 0 ? (
                   <p className="text-base text-slate-700">{grupo.vacio}</p>
