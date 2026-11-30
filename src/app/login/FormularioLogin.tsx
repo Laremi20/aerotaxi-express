@@ -1,12 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { boton, campo, etiqueta } from "@/components/ui/estilos";
 import { iniciarSesion, type EstadoLogin } from "@/lib/auth/acciones";
 
 const ESTADO_INICIAL: EstadoLogin = { error: null };
-
-const claseCampo =
-  "w-full min-h-11 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600";
 
 export default function FormularioLogin() {
   const [estado, accion, enviando] = useActionState(iniciarSesion, ESTADO_INICIAL);
@@ -14,14 +12,14 @@ export default function FormularioLogin() {
   return (
     <form action={accion} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="text-sm font-semibold text-slate-700">
+        <label htmlFor="email" className={etiqueta}>
           Correo electrónico
         </label>
-        <input id="email" name="email" type="email" autoComplete="email" required className={claseCampo} />
+        <input id="email" name="email" type="email" autoComplete="email" required className={campo} />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="text-sm font-semibold text-slate-700">
+        <label htmlFor="password" className={etiqueta}>
           Contraseña
         </label>
         <input
@@ -30,7 +28,7 @@ export default function FormularioLogin() {
           type="password"
           autoComplete="current-password"
           required
-          className={claseCampo}
+          className={campo}
         />
       </div>
 
@@ -41,7 +39,7 @@ export default function FormularioLogin() {
       <button
         type="submit"
         disabled={enviando}
-        className="min-h-11 rounded-xl bg-blue-700 text-white font-bold hover:bg-blue-600 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className={boton.destacado}
       >
         {enviando ? "Ingresando…" : "Iniciar sesión"}
       </button>
