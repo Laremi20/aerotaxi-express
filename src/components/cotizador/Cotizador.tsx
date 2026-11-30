@@ -197,7 +197,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
           <>
             <p className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">
               <IconoAlerta className="mt-0.5 size-5 shrink-0" />
-              El mapa de Google no está disponible en este ambiente. Ingresa las coordenadas del destino; la
+              El mapa no está disponible en este momento. Ingresa las coordenadas del destino; la
               cotización se calcula igual.
             </p>
             <IngresoCoordenadas deshabilitado={guardando} onInteraccion={registrarInteraccion} onFijar={fijarCoordenadas} />
@@ -229,7 +229,7 @@ function ContenidoCotizador({ montosRecargo }: Props) {
               sinGoogle ? "min-h-32" : "h-[50vh] min-h-72"
             }`}
           >
-            {sinGoogle ? "Mapa no disponible en este ambiente." : "Cargando mapa…"}
+            {sinGoogle ? "Mapa no disponible en este momento." : "Cargando mapa…"}
           </div>
         )}
       </div>
