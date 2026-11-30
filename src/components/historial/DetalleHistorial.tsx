@@ -4,6 +4,7 @@
 // lo encierra mientras está abierto y se cierra con Escape. La bitácora se lee al abrir el detalle.
 import { useEffect, useRef, useState } from "react";
 import { IconoX } from "@/components/iconos";
+import { boton } from "@/components/ui/estilos";
 import { formatearPesos } from "@/lib/cotizador/formato";
 import { leerBitacora, type ResultadoBitacora } from "@/lib/historial/acciones";
 import { ETIQUETA_ESTADO, type ViajeHistorial } from "@/lib/historial/tipos";
@@ -62,14 +63,14 @@ export default function DetalleHistorial({ viaje, onCerrar }: Props) {
     >
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h2 id="titulo-detalle-historial" className="text-lg font-bold text-slate-900">
+          <h2 id="titulo-detalle-historial" className="text-lg font-bold text-marca-900">
             Viaje #{viaje.viaje_id}
           </h2>
           <button
             type="button"
             onClick={() => dialogo.current?.close()}
             aria-label="Cerrar"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className={`${boton.secundario} min-w-11 px-3`}
           >
             <IconoX />
           </button>

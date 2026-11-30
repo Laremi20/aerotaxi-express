@@ -12,20 +12,20 @@ export default function TotalesHistorial({ totales }: { totales: Totales }) {
   const { porConductor, general } = totales;
   return (
     <section aria-labelledby="titulo-totales" className="flex min-w-0 flex-col gap-2">
-      <h2 id="titulo-totales" className="text-base font-bold text-slate-900">
+      <h2 id="titulo-totales" className="text-lg font-bold text-marca-900">
         Totales por conductor
       </h2>
       <div
         role="region"
         aria-labelledby="titulo-totales"
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-blue-600"
+        className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-marca-600"
       >
         <table className="w-full min-w-[40rem] text-sm">
           <caption className="sr-only">
             Viajes por estado, monto de los completados y km reales de cada conductor
           </caption>
-          <thead className="bg-slate-50 text-slate-700">
+          <thead className="bg-marca-50 text-marca-900">
             <tr>
               <th scope="col" className="px-3 py-2 text-left font-semibold">
                 Conductor
