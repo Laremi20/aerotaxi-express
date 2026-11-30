@@ -27,7 +27,7 @@ interface Props {
 }
 
 const CLASE_ESTADO: Record<EstadoViaje, string> = {
-  ASIGNADO: "bg-blue-700 text-white hover:bg-blue-800",
+  ASIGNADO: "bg-marca-700 text-white hover:bg-marca-800",
   ACTIVO: "bg-amber-300 text-amber-950 hover:bg-amber-400",
   COMPLETADO: "bg-slate-300 text-slate-900 hover:bg-slate-400",
   CANCELADO: "bg-slate-100 text-slate-700",
@@ -75,9 +75,9 @@ export default function AgendaDia({
   };
 
   return (
-    <section aria-labelledby="titulo-agenda" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
+    <section aria-labelledby="titulo-agenda" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div>
-        <h2 id="titulo-agenda" className="text-base font-bold text-slate-900">
+        <h2 id="titulo-agenda" className="text-lg font-bold text-marca-900">
           Agenda del día
         </h2>
         <p className="text-sm text-slate-600">
@@ -89,14 +89,14 @@ export default function AgendaDia({
         <p className="text-sm text-slate-600">No hay conductores activos en tu flota.</p>
       ) : (
         <div ref={contenedor} className="overflow-x-auto pb-2">
-          {/* 1 px por minuto: un viaje de 30 min mide 30 px */}
-          <div className="relative flex min-w-[1440px] flex-col gap-3">
-            <div className="relative h-5" aria-hidden="true">
+          {/* 2 px por minuto: un viaje de 60 min mide 120 px y su horario se lee completo a 16 px */}
+          <div className="relative flex min-w-[2880px] flex-col gap-3">
+            <div className="relative h-6" aria-hidden="true">
               {marcas.map((m) => (
                 <span
                   key={m.hora}
                   style={{ left: `${m.pct}%` }}
-                  className="absolute -translate-x-1/2 text-xs text-slate-600 first:translate-x-0"
+                  className="absolute -translate-x-1/2 text-sm font-semibold text-slate-700 tabular-nums first:translate-x-0"
                 >
                   {m.hora}
                 </span>
@@ -115,10 +115,10 @@ export default function AgendaDia({
                       </span>
                       {/* HU06: se actualiza por Realtime sin recargar */}
                       <InsigniaDisponibilidad estado={c.estado_disponibilidad} />
-                      {elegido && <span className="font-semibold text-blue-800">(elegido)</span>}
+                      {elegido && <span className="font-semibold text-marca-800">(elegido)</span>}
                     </p>
                     <div
-                      className={`relative h-12 rounded-lg bg-slate-100 ${elegido ? "ring-2 ring-blue-700" : ""}`}
+                      className={`relative h-16 rounded-lg bg-slate-100 ${elegido ? "ring-2 ring-marca-700" : ""}`}
                     >
                       {marcas.map((m) => (
                         <span
@@ -132,7 +132,7 @@ export default function AgendaDia({
                         type="button"
                         onClick={(e) => elegirEspacio(c.driver_id, e)}
                         aria-label={`Elegir a ${c.nombre} para asignar`}
-                        className="absolute inset-0 cursor-copy rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                        className="absolute inset-0 cursor-copy rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-600"
                       />
                       {fraccionAhora !== null && fraccionAhora >= 0 && fraccionAhora < 1 && (
                         <span
@@ -145,7 +145,8 @@ export default function AgendaDia({
                         const franja = { inicio: new Date(v.franja_inicio), fin: new Date(v.franja_fin) };
                         const posicion = posicionEnDia(franja, rango);
                         if (!posicion) return null;
-                        const texto = `${describirFranja(franja, dia.fecha)} · #${v.cotizacion_id} · ${ETIQUETA_VIAJE[v.estado]}`;
+                        const horario = describirFranja(franja, dia.fecha);
+                        const texto = `${horario} · #${v.cotizacion_id} · ${ETIQUETA_VIAJE[v.estado]}`;
                         return (
                           <button
                             key={v.viaje_id}
@@ -154,9 +155,12 @@ export default function AgendaDia({
                             title={texto}
                             aria-label={`Viaje ${texto}, ${c.nombre}. Ver detalle`}
                             style={{ left: `${posicion.izquierdaPct}%`, width: `${posicion.anchoPct}%` }}
-                            className={`absolute inset-y-1 overflow-hidden rounded-md px-2 text-left text-xs font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${CLASE_ESTADO[v.estado]}`}
+                            className={`absolute inset-y-1 flex flex-col justify-center overflow-hidden rounded-md px-2 text-left whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-600 ${CLASE_ESTADO[v.estado]}`}
                           >
-                            {texto}
+                            <span className="text-base leading-tight font-bold tabular-nums">{horario}</span>
+                            <span className="text-xs leading-tight font-semibold">
+                              #{v.cotizacion_id} · {ETIQUETA_VIAJE[v.estado]}
+                            </span>
                           </button>
                         );
                       })}

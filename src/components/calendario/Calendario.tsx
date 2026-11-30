@@ -187,8 +187,8 @@ export default function Calendario({
           />
 
           {cancelados.length > 0 && (
-            <details className="rounded-2xl border border-slate-200 bg-white p-4">
-              <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-slate-900">
+            <details className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-marca-900">
                 Cancelados del día ({cancelados.length})
               </summary>
               <ul className="mt-2 flex flex-col gap-2 text-sm">
@@ -197,7 +197,7 @@ export default function Calendario({
                     <button
                       type="button"
                       onClick={() => setViajeAbiertoId(v.viaje_id)}
-                      className="min-h-11 w-full rounded-xl border border-slate-200 p-3 text-left hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600"
+                      className="min-h-11 w-full rounded-xl border border-slate-200 p-3 text-left hover:bg-marca-50 focus-visible:outline-2 focus-visible:outline-marca-600"
                     >
                       <span className="font-semibold">Viaje #{v.viaje_id}</span> · {nombreConductor(v.driver_id)} ·{" "}
                       {describirFranja({ inicio: new Date(v.franja_inicio), fin: new Date(v.franja_fin) }, dia.fecha)}

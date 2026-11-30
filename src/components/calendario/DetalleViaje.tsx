@@ -4,11 +4,12 @@
 // mueve el foco, lo encierra mientras está abierto y se cierra con Escape.
 import { useEffect, useRef, useState, useTransition } from "react";
 import { IconoAlerta, IconoX } from "@/components/iconos";
+import { boton } from "@/components/ui/estilos";
 import { describirFranja } from "@/lib/calendario/franja";
 import { formatearPesos } from "@/lib/cotizador/formato";
 import { cancelarViaje } from "@/lib/viaje/acciones";
 import { LARGO_MAXIMO_MOTIVO, validarMotivo } from "@/lib/viaje/validacion";
-import { claseBoton, ETIQUETA_VIAJE, type DiaAgenda, type ViajeAgenda } from "./tipos";
+import { ETIQUETA_VIAJE, type DiaAgenda, type ViajeAgenda } from "./tipos";
 
 const MENSAJE_SIN_CONEXION = "No fue posible cancelar el viaje; revisa tu conexión.";
 
@@ -62,14 +63,14 @@ export default function DetalleViaje({ viaje, conductor, dia, onCerrar, onCancel
     >
       <div className="flex flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h2 id="titulo-detalle" className="text-lg font-bold text-slate-900">
+          <h2 id="titulo-detalle" className="text-lg font-bold text-marca-900">
             Viaje #{viaje.viaje_id}
           </h2>
           <button
             type="button"
             onClick={() => dialogo.current?.close()}
             aria-label="Cerrar"
-            className={`${claseBoton} border border-slate-300 bg-white text-slate-800 hover:bg-slate-50`}
+            className={`${boton.secundario} min-w-11 px-3`}
           >
             <IconoX />
           </button>
@@ -79,7 +80,7 @@ export default function DetalleViaje({ viaje, conductor, dia, onCerrar, onCancel
           <dt className="text-slate-600">Conductor</dt>
           <dd className="font-semibold text-slate-900">{conductor}</dd>
           <dt className="text-slate-600">Franja</dt>
-          <dd className="font-semibold text-slate-900">{franja}</dd>
+          <dd className="text-base font-bold text-slate-900 tabular-nums">{franja}</dd>
           <dt className="text-slate-600">Destino</dt>
           <dd className="text-slate-900">{viaje.destino_texto ?? `Cotización #${viaje.cotizacion_id}`}</dd>
           <dt className="text-slate-600">Monto</dt>
@@ -110,7 +111,7 @@ export default function DetalleViaje({ viaje, conductor, dia, onCerrar, onCancel
               rows={3}
               required
               aria-describedby="aviso-cancelacion"
-              className="rounded-xl border border-slate-300 p-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+              className="rounded-xl border border-slate-300 p-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-marca-600"
             />
             {/* RN-10: una cotización origina a lo sumo un viaje, aunque se cancele */}
             <p id="aviso-cancelacion" className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
@@ -126,7 +127,7 @@ export default function DetalleViaje({ viaje, conductor, dia, onCerrar, onCancel
             <button
               type="submit"
               disabled={cancelando}
-              className={`${claseBoton} bg-red-700 text-white hover:bg-red-600`}
+              className={boton.peligro}
             >
               {cancelando ? "Cancelando…" : "Cancelar viaje"}
             </button>

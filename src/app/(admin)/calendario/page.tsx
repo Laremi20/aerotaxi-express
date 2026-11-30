@@ -56,7 +56,7 @@ export default async function PaginaCalendario({ searchParams }: Props) {
     console.error("[calendario] lectura", error?.code ?? "el usuario no administra una flota");
     return (
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-4">
-        <h1 className="text-xl font-bold text-slate-900">Calendario</h1>
+        <h1 className="text-2xl font-bold text-marca-700">Calendario</h1>
         <p role="alert" className="rounded-xl bg-red-50 p-3 font-semibold text-red-800">
           No es posible cargar el calendario; usa la planilla de contingencia.
         </p>
@@ -104,7 +104,7 @@ export default async function PaginaCalendario({ searchParams }: Props) {
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 p-4">
-      <h1 className="text-xl font-bold text-slate-900">Calendario</h1>
+      <h1 className="text-2xl font-bold text-marca-700">Calendario</h1>
       <Calendario
         flotaId={flota.data.flota_id}
         // Al cambiar de día se reinicia el formulario con la hora sugerida de ese día

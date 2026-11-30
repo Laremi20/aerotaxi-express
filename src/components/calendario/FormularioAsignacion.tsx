@@ -4,11 +4,12 @@
 // base (EXCLUDE sin_topes, UNIQUE, RLS); aquí solo se anticipan los errores de formato.
 import { useState, useTransition } from "react";
 import { IconoAlerta, IconoCheck } from "@/components/iconos";
+import { boton, campo as claseCampo } from "@/components/ui/estilos";
 import { DURACION_MAX, DURACION_MIN, PASO_MIN } from "@/lib/calendario/duracion";
 import { construirFranja, describirFranja } from "@/lib/calendario/franja";
 import { formatearPesos } from "@/lib/cotizador/formato";
 import { asignarViaje } from "@/lib/viaje/acciones";
-import { claseBoton, type ConductorAgenda, type CotizacionPendiente, type DiaAgenda } from "./tipos";
+import { type ConductorAgenda, type CotizacionPendiente, type DiaAgenda } from "./tipos";
 
 const MENSAJE_SIN_CONEXION = "No fue posible asignar el viaje; revisa tu conexión.";
 
@@ -25,9 +26,6 @@ interface Props {
   onDuracion: (texto: string) => void;
   onAsignado: (mensaje: string) => void;
 }
-
-const claseCampo =
-  "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600";
 
 export default function FormularioAsignacion({
   dia,
@@ -78,8 +76,8 @@ export default function FormularioAsignacion({
   };
 
   return (
-    <section aria-labelledby="titulo-asignar" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-      <h2 id="titulo-asignar" className="text-base font-bold text-slate-900">
+    <section aria-labelledby="titulo-asignar" className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <h2 id="titulo-asignar" className="text-lg font-bold text-marca-900">
         Asignar viaje
       </h2>
 
@@ -158,18 +156,18 @@ export default function FormularioAsignacion({
             <button
               type="button"
               onClick={() => cambiar(onDuracion)(String(duracionSugerida))}
-              className="ml-2 min-h-11 font-semibold text-blue-800 underline underline-offset-2"
+              className="ml-2 min-h-11 font-semibold text-marca-800 underline underline-offset-2"
             >
               Usar sugerida
             </button>
           )}
         </p>
 
-        <p className="text-sm" aria-live="polite">
+        <p className="text-base" aria-live="polite">
           {franja.ok ? (
             <span className="text-slate-800">
               <span className="font-semibold">Franja: </span>
-              {describirFranja(franja.franja, dia.fecha)}
+              <span className="font-bold tabular-nums">{describirFranja(franja.franja, dia.fecha)}</span>
             </span>
           ) : (
             (hora !== "" || duracionTexto !== "") && <span className="text-amber-900">{franja.error}</span>
@@ -183,7 +181,7 @@ export default function FormularioAsignacion({
           </p>
         )}
 
-        <button type="submit" disabled={!puedeEnviar} className={`${claseBoton} bg-green-700 text-white hover:bg-green-600`}>
+        <button type="submit" disabled={!puedeEnviar} className={boton.destacado}>
           <IconoCheck />
           {enviando ? "Asignando…" : "Asignar"}
         </button>
