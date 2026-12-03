@@ -191,7 +191,7 @@ export default function Calendario({
               <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-marca-900">
                 Cancelados del día ({cancelados.length})
               </summary>
-              <ul className="mt-2 flex flex-col gap-2 text-sm">
+              <ul className="mt-2 flex flex-col gap-2 text-base lg:text-sm">
                 {cancelados.map((v) => (
                   <li key={v.viaje_id}>
                     <button

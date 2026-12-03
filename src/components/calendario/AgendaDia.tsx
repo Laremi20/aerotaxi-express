@@ -96,7 +96,7 @@ export default function AgendaDia({
                 <span
                   key={m.hora}
                   style={{ left: `${m.pct}%` }}
-                  className="absolute -translate-x-1/2 text-sm font-semibold text-slate-700 tabular-nums first:translate-x-0"
+                  className="absolute -translate-x-1/2 text-base lg:text-sm font-semibold text-slate-700 tabular-nums first:translate-x-0"
                 >
                   {m.hora}
                 </span>
